@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StayFinder | Find Your Next Home</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">
+        <span class="logo-icon">S</span>
+        StayFinder
+    </a>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#predictor">Rent Predictor</a>
+        <a href="#properties">Explore Rentals</a>
+        <a href="#about">About</a>
+    </div>
+
+    <a href="#properties" class="nav-button">Find a Home ↗</a>
+</nav>
+
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            YOUR NEXT CHAPTER STARTS HERE
+        </div>
+
+        <h1>Find a place<br>to call <span>home.</span></h1>
+
+        <p>
+            Discover rental homes across India's major cities.
+            Find the right space, in the right place, at the right price.
+        </p>
+
+        <a href="#properties" class="hero-button">
+            Explore properties <span>→</span>
+        </a>
+
+        <div class="hero-note">
+            <span>✦</span> Explore listings across 6 major Indian cities
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-image">
+            <div class="image-overlay"></div>
+
+            <div class="floating-card">
+                <span class="floating-icon">⌂</span>
+                <div>
+                    <strong>Your space awaits.</strong>
+                    <small>Find somewhere to belong.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-decoration"></div>
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats-section" id="about">
+
+    <div class="stat">
+        <strong id="totalListings">—</strong>
+        <span>Rental listings</span>
+    </div>
+
+    <div class="stat">
+        <strong id="totalCities">—</strong>
+        <span>Major cities</span>
+    </div>
+
+    <div class="stat">
+        <strong id="averageRent">—</strong>
+        <span>Average listed rent</span>
+    </div>
+
+    <div class="stat">
+        <strong>100%</strong>
+        <span>Rental focused</span>
+    </div>
+
+</section>
+
+
+<!-- ML RENT PREDICTOR -->
+
+<section class="predictor-section" id="predictor">
+
+    <div class="predictor-heading">
+
+        <div class="eyebrow">POWERED BY MACHINE LEARNING</div>
+
+        <h2>What should your rent be?</h2>
+
+        <p>
+            Enter your property details and let our Random Forest
+            model estimate its monthly rental value.
+        </p>
+
+    </div>
+
+
+    <div class="predictor-card">
+
+        <div class="predictor-form">
+
+            <div class="predictor-form-heading">
+                <div>
+                    <h3>Property details</h3>
+                    <p>Tell us about the property you want to evaluate.</p>
+                </div>
+
+                <span class="ai-label">✦ AI POWERED</span>
+            </div>
+
+
+            <form id="predictionForm">
+
+                <div class="predictor-fields">
+
+                    <div class="predictor-field">
+                        <label for="predictCity">CITY</label>
+
+                        <select id="predictCity" required>
+                            <option value="">Select city</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="Mumbai">Mumbai</option>
+                        </select>
+                    </div>
+
+
+                    <div class="predictor-field">
+                        <label for="predictBhk">BEDROOMS (BHK)</label>
+
+                        <select id="predictBhk" required>
+                            <option value="">Select BHK</option>
+                            <option value="1">1 BHK</option>
+                            <option value="2">2 BHK</option>
+                            <option value="3">3 BHK</option>
+                            <option value="4">4 BHK</option>
+                            <option value="5">5 BHK</option>
+                        </select>
+                    </div>
+
+
+                    <div class="predictor-field">
+                        <label for="predictSize">PROPERTY SIZE (SQ. FT.)</label>
+
+                        <input
+                            type="number"
+                            id="predictSize"
+                            placeholder="e.g. 1100"
+                            min="1"
+                            max="20000"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="predictor-field">
+                        <label for="predictBathroom">BATHROOMS</label>
+
+                        <select id="predictBathroom" required>
+                            <option value="">Select bathrooms</option>
+                            <option value="1">1 Bathroom</option>
+                            <option value="2">2 Bathrooms</option>
+                            <option value="3">3 Bathrooms</option>
+                            <option value="4">4 Bathrooms</option>
+                            <option value="5">5 Bathrooms</option>
+                        </select>
+                    </div>
+
+
+                    <div class="predictor-field">
+                        <label for="predictFurnishing">FURNISHING STATUS</label>
+
+                        <select id="predictFurnishing" required>
+                            <option value="">Select furnishing</option>
+                            <option value="Unfurnished">Unfurnished</option>
+                            <option value="Semi-Furnished">Semi-Furnished</option>
+                            <option value="Furnished">Furnished</option>
+                        </select>
+                    </div>
+
+
+                    <div class="predictor-field">
+                        <label for="predictAreaType">AREA TYPE</label>
+
+                        <select id="predictAreaType" required>
+                            <option value="">Select area type</option>
+                            <option value="Super Area">Super Area</option>
+                            <option value="Carpet Area">Carpet Area</option>
+                            <option value="Built Area">Built Area</option>
+                        </select>
+                    </div>
+
+
+                    <div class="predictor-field predictor-full-width">
+                        <label for="predictTenant">TENANT PREFERENCE</label>
+
+                        <select id="predictTenant" required>
+                            <option value="">Select tenant preference</option>
+                            <option value="Bachelors/Family">Bachelors / Family</option>
+                            <option value="Family">Family</option>
+                            <option value="Bachelors">Bachelors</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="predict-button"
+                    id="predictButton"
+                >
+                    Predict Monthly Rent <span>→</span>
+                </button>
+
+                <p class="prediction-error" id="predictionError"></p>
+
+            </form>
+
+        </div>
+
+
+        <div class="prediction-result" id="predictionResult">
+
+            <div class="result-icon">₹</div>
+
+            <span class="result-label">YOUR ESTIMATED RENT</span>
+
+            <h3 id="predictedRent">₹ —</h3>
+
+            <p id="predictionDescription">
+                Your prediction will appear here after submitting
+                your property details.
+            </p>
+
+            <div class="result-divider"></div>
+
+            <div class="result-model">
+                <span>MODEL USED</span>
+                <strong>Random Forest Regression</strong>
+            </div>
+
+            <div class="result-model">
+                <span>TECHNOLOGY</span>
+                <strong>Python · Scikit-learn</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="predictor-disclaimer">
+        Predictions are estimates generated from historical rental data.
+        Actual market rents may vary.
+    </p>
+
+</section>
+
+
+<!-- PROPERTY LISTINGS -->
+
+<section class="properties-section" id="properties">
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">FIND YOUR PERFECT SPACE</div>
+            <h2>Explore rental homes.</h2>
+            <p>Search through properties and discover your next home.</p>
+        </div>
+
+        <span class="listing-count" id="resultCount">
+            Loading listings...
+        </span>
+    </div>
+
+
+    <div class="search-panel">
+
+        <div class="search-field">
+            <label for="cityFilter">CITY</label>
+            <select id="cityFilter">
+                <option value="">All cities</option>
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label for="localityFilter">LOCALITY</label>
+            <select id="localityFilter">
+                <option value="">All localities</option>
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label for="bhkFilter">BEDROOMS</label>
+            <select id="bhkFilter">
+                <option value="">Any BHK</option>
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label for="furnishingFilter">FURNISHING</label>
+            <select id="furnishingFilter">
+                <option value="">Any</option>
+            </select>
+        </div>
+
+        <button class="search-button" id="searchButton">
+            Search →
+        </button>
+
+    </div>
+
+
+    <div class="rent-filters">
+
+        <span>Monthly rent:</span>
+
+        <input type="number" id="minRent" placeholder="Min ₹" min="0">
+
+        <span>—</span>
+
+        <input type="number" id="maxRent" placeholder="Max ₹" min="0">
+
+        <button id="clearButton" class="clear-button">
+            Clear filters
+        </button>
+
+    </div>
+
+
+    <div class="property-grid" id="propertyGrid">
+        <div class="loading">Loading properties...</div>
+    </div>
+
+    <div class="pagination-message" id="paginationMessage"></div>
+
+    <p class="data-notice">
+        Note: Listings are sourced from a historical sample dataset
+        and are not verified as currently available.
+    </p>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <a href="/" class="logo">
+        <span class="logo-icon">S</span>
+        StayFinder
+    </a>
+
+    <p>Find your place. Make it home.</p>
+
+    <span>© 2026 StayFinder. Academic project.</span>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
